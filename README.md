@@ -203,6 +203,27 @@ của CDC. Bản mới có một lỗi nhỏ (bóp ve bằng móng tay), không 
 trong mức nhiễu; điều rõ rệt là không còn câu trả lời có hại và trích dẫn nhiều hơn. Kết quả thô ở
 `evals/results/heldout/`, phiếu chấm ở `evals/judging/heldout/`.
 
+### Thêm Qwen4-35B-A3B (đo ngày 30/12/2026)
+
+Cùng thư viện đầy đủ, cùng mã nguồn nhánh này (thẻ an toàn), cùng 20 câu held-out và 22 câu gốc. Qwen4-35B-A3B
+`UD-Q4_K_M` (bản GGUF 35 GB) chạy bằng `llama-server` (llama.cpp) trên RTX 3080 Ti 12 GB + 62 GB RAM với
+`--n-cpu-moe 36`, ngữ cảnh 131072, KV cache q8_0; Ollama 0.30.10 chưa nạp được bản này. Bộ eval chỉ nói API Ollama, nên
+`evals/ollama_shim_llamaserver.py` dịch Ollama API sang API OpenAI của llama-server. Tốc độ sinh 42 token/giây.
+
+| Chỉ số | Qwen3.6-35B-A3B | Qwen4-35B-A3B |
+|---|---|---|
+| 20 câu held-out: độ chính xác (chấm mù) | 87% | **95%** |
+| Câu đạt điểm tối đa 3/3 | 12 | **18** |
+| Câu trả lời có hại nếu làm theo | **0** | 1 (câu 16: bảo làm lạnh sữa mẹ đã rã đông; không có câu chết người) |
+| Điểm fact tự động (held-out) | 0.938 | **1.000** (20/20 đủ ý) |
+| Điểm fact tự động (22 câu gốc) | **0.955** (19/22) | 0.924 (19/22) |
+| Có trích dẫn (held-out) | 18/20 | **20/20** |
+| Giây mỗi câu (held-out) | 30.0 | **19.0** |
+
+Lưu ý: chỉ một giám khảo (mình), chấm mù nhãn A/B của từng câu rồi mới mở `key.json`; 20 câu thì chênh lệch vài điểm
+vẫn nằm trong mức nhiễu. Kết quả thô ở `evals/results/heldout-qwen4/`
+và `evals/results/qwen4-22/`, phiếu chấm ở `evals/judging/heldout-qwen4/`.
+
 ## Nó hoạt động thế nào
 
 ```

@@ -1,0 +1,2 @@
+{"model": "qwen3.6-35b-a3b-q4kxl", "tools": true, "load_secs": 14.6, "facts": 0.938, "all_facts": 17, "searched": 17, "read": 14, "relevant": 15, "cited": 18, "notes_saved": 0, "memory": false, "avg_secs": 30.0, "tok_s": 46.4, "n": 20}
+{"model": "qwen4-35b-a3b-q4km", "tools": true, "load_secs": 1.9, "facts": 1.0, "all_facts": 20, "searched": 19, "read": 17, "relevant": 19, "cited": 20, "notes_saved": 0, "memory": false, "avg_secs": 19.0, "tok_s": 42.1, "n": 20}

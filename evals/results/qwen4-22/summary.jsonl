@@ -1,0 +1,1 @@
+{"model": "qwen4-35b-a3b-q4km", "tools": true, "load_secs": 2.1, "facts": 0.924, "all_facts": 19, "searched": 22, "read": 15, "relevant": 21, "cited": 20, "notes_saved": 0, "memory": false, "avg_secs": 22.4, "tok_s": 42.1, "n": 22}
